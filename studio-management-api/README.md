@@ -32,7 +32,7 @@ Swagger'da `GET /api/dashboard/summary` → **Try it out** → **Execute** →
 **Response body** alanını okuyun:
 
 ```json
-{"rooms":3,"members":12,"trainers":4}
+{"rooms":6,"members":12,"trainers":6}
 ```
 
 1. `Controllers/DashboardController.cs` → `GetSummary()`: HTTP isteğini alır,
@@ -87,14 +87,14 @@ Tablodaki JSON yanıt örneğidir; listeler kısaltılmıştır. `{id}` sayıdı
 
 | UI ekranı | HTTP metodu / route | Service metodu | Örnek yanıt JSON |
 |---|---|---|---|
-| HomePage kartları | GET `/api/dashboard/summary` | DashboardService.GetSummary | `{"rooms":3,"members":12,"trainers":4}` |
+| HomePage kartları | GET `/api/dashboard/summary` | DashboardService.GetSummary | `{"rooms":6,"members":12,"trainers":6}` |
 | ScheduleTable | GET `/api/sessions/today` | SessionService.GetToday | `[{"id":1,"time":"17.00","lesson":"Reformer","room":"Salon 1","trainer":"Ece"}]` |
 | Salonlar / oturum seçimi | GET `/api/rooms` | CatalogService.GetRooms | `[{"id":1,"name":"Salon 1"}]` |
 | Eğitmenler / oturum seçimi | GET `/api/trainers` | CatalogService.GetTrainers | `[{"id":1,"name":"Ece"}]` |
 | Eğitmen ücreti | GET / PUT `/api/trainers/{id}/fee` | CatalogService.GetTrainerFee / UpdateTrainerFee | `{"trainerId":1,"hourlyFee":600,"currency":"TRY"}` |
 | Ders türü seçimi | GET `/api/lesson-types` | CatalogService.GetLessonTypes | `[{"id":1,"name":"Reformer"}]` |
 | Ders Programı | GET `/api/sessions?date=2026-12-03&roomId=1` | SessionService.GetSessions | `[{"id":1,"date":"2026-12-03","time":"17.00","lessonTypeId":1,"lesson":"Reformer","roomId":1,"room":"Salon 1","trainerId":1,"trainer":"Ece"}]` |
-| Oturum detayı / kaydet | GET / PUT `/api/sessions/{id}`, POST `/api/sessions` | SessionService.GetById / Update / Create | `{"id":5,"date":"2026-12-03","time":"19.00","lessonTypeId":1,"lesson":"Reformer","roomId":1,"room":"Salon 1","trainerId":1,"trainer":"Ece"}` |
+| Oturum detayı / kaydet | GET / PUT `/api/sessions/{id}`, POST `/api/sessions` | SessionService.GetById / Update / Create | `{"id":7,"date":"2026-12-03","time":"19.00","lessonTypeId":1,"lesson":"Reformer","roomId":1,"room":"Salon 1","trainerId":1,"trainer":"Ece"}` |
 | Üyeler | GET `/api/members` | MemberService.GetMembers | `[{"id":1,"name":"Pınar Avcı"}]` |
 | Üye detayı / kaydet | GET / PUT `/api/members/{id}`, POST `/api/members` | MemberService.GetById / Update / Create | `{"id":13,"name":"Kurgusal Üye"}` |
 | Üye silme | DELETE `/api/members/{id}` | MemberService.Delete | Gövde yok (204) |
@@ -156,8 +156,8 @@ AppFooter ve henüz tanımlanmamış Raporlar için endpoint yoktur.
 
 ## Örnek veri ve kalıcılık
 
-Veriyi `Repositories/MockStudioRepository.cs` içinde değiştirin. Üç salon,
-dört eğitmen, on iki kurgusal üye, üç ders türü, ders kayıtları ve ödenmiş /
+Veriyi `Repositories/MockStudioRepository.cs` içinde değiştirin. Altı salon,
+altı eğitmen, on iki kurgusal üye, üç ders türü, ders kayıtları ve ödenmiş /
 ödenmemiş aidat örnekleri hazırdır. Oturumlar ilk veri oluşturulurken bugün,
 dün ve yarına göre yerleştirilir. Uygulama günlerce açık kalırsa bu oturumların
 tarihleri ilerlemez; yeni gün örneklerini almak için yeniden başlatın.
@@ -294,7 +294,7 @@ curl https://<servis-adiniz>.onrender.com/api/dashboard/summary
 curl https://<servis-adiniz>.onrender.com/api/sessions/today
 ```
 
-İlk yanıt `{"rooms":3,"members":12,"trainers":4}` olmalı; ikinci yanıtta
+İlk yanıt `{"rooms":6,"members":12,"trainers":6}` olmalı; ikinci yanıtta
 `id,time,lesson,room,trainer` alanları görülmeli. `/api/members` ise 404 dönmeli.
 Bu teslim sırasında Render deploy veya canlı Supabase değişikliği yapılmadı.
 

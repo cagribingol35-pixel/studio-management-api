@@ -7,8 +7,9 @@ namespace StudioManagement.Repositories;
 public class MockStudioRepository : IStudioRepository
 {
     private readonly object gate = new();
-    private readonly List<Room> rooms = [new(1, "Salon 1"), new(2, "Salon 2"), new(3, "Salon 3")];
-    private readonly List<Trainer> trainers = [new(1, "Ece", 600), new(2, "Deniz", 550), new(3, "Ada", 650), new(4, "Can", 500)];
+    private readonly List<Room> rooms = Enumerable.Range(1, 6).Select(id => new Room(id, $"Salon {id}")).ToList();
+    private readonly List<Trainer> trainers = [new(1, "Ece", 600), new(2, "Deniz", 550), new(3, "Ada", 650), new(4, "Can", 500),
+        new(5, "Elif", 575), new(6, "Kaan", 625)];
     private readonly List<LessonType> lessonTypes = [new(1, "Reformer"), new(2, "Mat Pilates"), new(3, "Yoga")];
     private readonly List<Member> members = new[]
     {
@@ -20,7 +21,7 @@ public class MockStudioRepository : IStudioRepository
         .Select(id => new Enrollment(id, (id - 1) % 3 + 1)).ToList();
     private readonly List<Session> sessions;
     private readonly List<MembershipDue> dues;
-    private int nextSessionId = 5;
+    private int nextSessionId = 7;
     private int nextMemberId = 13;
     private readonly StudioClock clock;
     private readonly bool dailyDemoDates;
@@ -36,7 +37,9 @@ public class MockStudioRepository : IStudioRepository
             new(1, today, new TimeOnly(17, 0), 1, 1, 1),
             new(2, today, new TimeOnly(18, 0), 2, 2, 2),
             new(3, today.AddDays(1), new TimeOnly(10, 0), 3, 3, 3),
-            new(4, today.AddDays(-1), new TimeOnly(16, 0), 1, 1, 4)
+            new(4, today.AddDays(-1), new TimeOnly(16, 0), 1, 1, 4),
+            new(5, today, new TimeOnly(19, 0), 3, 4, 5),
+            new(6, today, new TimeOnly(20, 0), 1, 5, 6)
         ];
         var period = today.ToString("yyyy-MM", CultureInfo.InvariantCulture);
         dues = [new(1, period, 1800, true), new(2, period, 1800, false)];

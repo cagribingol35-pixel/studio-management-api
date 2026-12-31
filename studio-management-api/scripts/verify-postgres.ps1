@@ -61,7 +61,7 @@ try {
     Start-TestApi
     $member = Invoke-RestMethod "$baseUrl/api/members/13"
     $fee = Invoke-RestMethod "$baseUrl/api/members/13/monthly-fee"
-    $session = Invoke-RestMethod "$baseUrl/api/sessions/5"
+    $session = Invoke-RestMethod "$baseUrl/api/sessions/7"
     if ($member.name -ne 'Guncel Uye' -or $fee.monthlyFee -ne 2500 -or $session.time -ne '11.45') { throw 'Restart persistence failed' }
     Write-Output 'PASS: Member, monthly fee and session persisted across API restart.'
     DockerCheck @('exec',$container,'psql','-U','postgres','-d','studio_test','-v','ON_ERROR_STOP=1','-f','/tmp/02_seed.sql')

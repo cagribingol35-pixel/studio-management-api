@@ -39,9 +39,9 @@ try {
     $today = [TimeZoneInfo]::ConvertTimeFromUtc([DateTime]::UtcNow, $zone).ToString('yyyy-MM-dd')
     $period = $today.Substring(0, 7)
     $summary = (Send GET '/api/dashboard/summary').Data
-    Assert ($summary.rooms -eq 3 -and $summary.members -eq 12 -and $summary.trainers -eq 4) 'Initial summary is 3 / 12 / 4 (run against a fresh server)'
+    Assert ($summary.rooms -eq 6 -and $summary.members -eq 12 -and $summary.trainers -eq 6) 'Initial summary is 6 / 12 / 6 (run against a fresh server)'
     $todayRows = (Send GET '/api/sessions/today').Data
-    Assert ($todayRows.Count -eq 2) 'Today excludes yesterday and tomorrow'
+    Assert ($todayRows.Count -eq 4) 'Today excludes yesterday and tomorrow'
     Assert ($todayRows[0].id -eq 1 -and $todayRows[0].time -eq '17.00' -and $todayRows[0].lesson -eq 'Reformer' -and $todayRows[0].room -eq 'Salon 1' -and $todayRows[0].trainer -eq 'Ece') 'React table contract'
     Assert ((@($todayRows[0].PSObject.Properties.Name | Sort-Object) -join ',') -eq 'id,lesson,room,time,trainer') 'Today DTO has exactly the five contracted fields'
     Assert ((Send GET '/api/rooms').Data.Count -eq $summary.rooms) 'Rooms and summary share data'

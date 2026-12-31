@@ -10,9 +10,9 @@ try {
         if ([int]$response.StatusCode -ne 200) { throw "Public GET failed: $path" }
         $data = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json
         if ($path -like '*summary') {
-            if ($data.rooms -ne 3 -or $data.members -ne 12 -or $data.trainers -ne 4) { throw 'Synthetic summary mismatch' }
+            if ($data.rooms -ne 6 -or $data.members -ne 12 -or $data.trainers -ne 6) { throw 'Synthetic summary mismatch' }
         } else {
-            if ($data.Count -ne 2 -or $data[0].time -ne '17.00' -or $data[0].trainer -ne 'Ece') { throw 'Today DTO mismatch' }
+            if ($data.Count -ne 4 -or $data[0].time -ne '17.00' -or $data[0].trainer -ne 'Ece') { throw 'Today DTO mismatch' }
         }
         $checks++
         $response.Dispose()
