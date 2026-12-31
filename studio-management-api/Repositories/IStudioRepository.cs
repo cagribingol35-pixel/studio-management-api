@@ -18,6 +18,7 @@ public interface IStudioRepository
     Member AddMember(string name);
     void UpdateMemberName(int id, string name);
     void UpdateMonthlyFee(int id, decimal amount);
+    void DeleteMember(int id);
     IReadOnlyList<Enrollment> GetEnrollments(int memberId);
     void ReplaceEnrollments(int memberId, IReadOnlyList<int> lessonTypeIds);
     MembershipDue? GetDue(int memberId, string period);

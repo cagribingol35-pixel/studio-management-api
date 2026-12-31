@@ -53,10 +53,10 @@ REVOKE ALL ON ALL SEQUENCES IN SCHEMA studio FROM PUBLIC;
 GRANT SELECT ON ALL TABLES IN SCHEMA studio TO studio_backend;
 GRANT UPDATE (hourly_fee) ON studio.trainers TO studio_backend;
 GRANT INSERT, UPDATE ON studio.sessions TO studio_backend;
-GRANT INSERT ON studio.members TO studio_backend;
+GRANT INSERT, DELETE ON studio.members TO studio_backend;
 GRANT UPDATE (name, monthly_fee) ON studio.members TO studio_backend;
 GRANT INSERT, DELETE ON studio.enrollments TO studio_backend;
-GRANT INSERT, UPDATE ON studio.membership_dues TO studio_backend;
+GRANT INSERT, UPDATE, DELETE ON studio.membership_dues TO studio_backend;
 GRANT USAGE, SELECT ON SEQUENCE studio.sessions_id_seq, studio.members_id_seq TO studio_backend;
 
 DO $$

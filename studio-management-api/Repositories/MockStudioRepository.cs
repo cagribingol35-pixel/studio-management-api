@@ -99,6 +99,15 @@ public class MockStudioRepository : IStudioRepository
             members[index] = members[index] with { MonthlyFee = amount };
         }
     }
+    public void DeleteMember(int id)
+    {
+        lock (gate)
+        {
+            if (members.RemoveAll(x => x.Id == id) == 0) throw new KeyNotFoundException("Üye bulunamadı.");
+            enrollments.RemoveAll(x => x.MemberId == id);
+            dues.RemoveAll(x => x.MemberId == id);
+        }
+    }
     public IReadOnlyList<Enrollment> GetEnrollments(int memberId)
     {
         lock (gate) return enrollments.Where(x => x.MemberId == memberId).ToArray();

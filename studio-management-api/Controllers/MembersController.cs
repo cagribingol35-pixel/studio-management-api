@@ -33,6 +33,13 @@ public class MembersController(MemberService service) : ControllerBase
         return Ok(service.Update(id, request));
     }
 
+    [HttpDelete("{id:int}")]
+    public IActionResult Delete(int id)
+    {
+        service.Delete(id);
+        return NoContent();
+    }
+
     [HttpGet("{id:int}/lessons")]
     public ActionResult<MemberLessonsDto> GetLessons(int id)
     {

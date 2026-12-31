@@ -89,6 +89,15 @@ try {
     Assert ((Send GET '/api/trainers/1/fee').Data.hourlyFee -eq 725.50) 'Trainer fee update is readable'
     Assert ((Send GET '/api/dashboard/summary').Data.members -eq 13) 'Dashboard count reflects member creation'
 
+    $deletedId = (Send POST '/api/members' @{ name = 'Silinecek Uye' } 201).Data.id
+    $null = Send PUT "/api/members/$deletedId/lessons" @{ lessonTypeIds = @(1, 2) }
+    $null = Send PUT "/api/members/$deletedId/dues/$period" @{ amount = 1800; isPaid = $true }
+    $null = Send DELETE "/api/members/$deletedId" $null 204
+    $null = Send GET "/api/members/$deletedId" $null 404
+    $null = Send DELETE "/api/members/$deletedId" $null 404
+    Assert ((Send GET '/api/dashboard/summary').Data.members -eq 13) 'Dashboard count reflects member deletion'
+    Assert ((Send GET "/api/members/$memberId").Data.name -eq 'Guncel Uye') 'Deleting a member leaves the others'
+
     $sessionBody.time = '25.90'
     $null = Send POST '/api/sessions' $sessionBody 400
     $sessionBody.time = '12.30'; $sessionBody.roomId = 999

@@ -97,6 +97,7 @@ Tablodaki JSON yanıt örneğidir; listeler kısaltılmıştır. `{id}` sayıdı
 | Oturum detayı / kaydet | GET / PUT `/api/sessions/{id}`, POST `/api/sessions` | SessionService.GetById / Update / Create | `{"id":5,"date":"2026-12-03","time":"19.00","lessonTypeId":1,"lesson":"Reformer","roomId":1,"room":"Salon 1","trainerId":1,"trainer":"Ece"}` |
 | Üyeler | GET `/api/members` | MemberService.GetMembers | `[{"id":1,"name":"Pınar Avcı"}]` |
 | Üye detayı / kaydet | GET / PUT `/api/members/{id}`, POST `/api/members` | MemberService.GetById / Update / Create | `{"id":13,"name":"Kurgusal Üye"}` |
+| Üye silme | DELETE `/api/members/{id}` | MemberService.Delete | Gövde yok (204) |
 | Üyenin dersleri | GET / PUT `/api/members/{id}/lessons` | MemberService.GetLessons / UpdateLessons | `{"memberId":1,"lessons":[{"id":1,"name":"Reformer"}]}` |
 | Aylık aidat tanımı | GET / PUT `/api/members/{id}/monthly-fee` | MemberService.GetMonthlyFee / UpdateMonthlyFee | `{"memberId":1,"monthlyFee":1800,"currency":"TRY"}` |
 | Dönem ödeme durumu | GET / PUT `/api/members/{id}/dues/{period}` | MemberService.GetDue / UpdateDue | `{"memberId":1,"period":"2026-12","amount":1800,"isPaid":true,"isRecorded":true,"currency":"TRY"}` |
@@ -104,7 +105,8 @@ Tablodaki JSON yanıt örneğidir; listeler kısaltılmıştır. `{id}` sayıdı
 Tarih ve salon filtreleri isteğe bağlıdır; beraber kullanılırsa iki koşul da
 uygulanır. `date` İzmir yerel günüdür; UTC zaman damgası değildir.
 POST işlemleri 201 ve okunabilir kaydın `Location` başlığını; PUT işlemleri
-200 ve güncel DTO'yu döndürür.
+200 ve güncel DTO'yu döndürür. Üye DELETE işlemi üyenin ders kayıtlarını ve
+aidat geçmişini de kalıcı olarak siler, gövdesiz 204 döndürür.
 
 Swagger'ın **Request body** alanında kullanılabilecek yazma örnekleri:
 
@@ -190,6 +192,8 @@ JSON saat metni SQL `time` alanına çevrilir. Üye ve oturum kimliklerini DB ü
    RLS ve `studio_backend` rolünü oluşturur. İsimler zaten varsa hata verir;
    mevcut şemayı silmeyin. İkinci dosya yalnızca sentetik veri ekler ve tekrar
    çalıştırıldığında mevcut kayıtları ezmez. Tarihler ilk seed gününe göredir.
+   Şemayı üye silme eklenmeden önce kurduysanız `database/03_member_delete.sql`
+   dosyasını da bir kez çalıştırın; yalnızca silme izni verir.
 2. `studio_backend` için özel bir yönetici oturumunda güçlü bir parola atayın:
    `ALTER ROLE studio_backend PASSWORD '<yalnızca sizin belirlediğiniz parola>';`.
    Gerçek parolayı proje dosyasına veya paylaşılacak SQL'e kaydetmeyin.
