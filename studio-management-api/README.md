@@ -95,7 +95,7 @@ Tablodaki JSON yanıt örneğidir; listeler kısaltılmıştır. `{id}` sayıdı
 | Ders türü seçimi | GET `/api/lesson-types` | CatalogService.GetLessonTypes | `[{"id":1,"name":"Reformer"}]` |
 | Ders Programı | GET `/api/sessions?date=2026-12-03&roomId=1` | SessionService.GetSessions | `[{"id":1,"date":"2026-12-03","time":"17.00","lessonTypeId":1,"lesson":"Reformer","roomId":1,"room":"Salon 1","trainerId":1,"trainer":"Ece"}]` |
 | Oturum detayı / kaydet | GET / PUT `/api/sessions/{id}`, POST `/api/sessions` | SessionService.GetById / Update / Create | `{"id":5,"date":"2026-12-03","time":"19.00","lessonTypeId":1,"lesson":"Reformer","roomId":1,"room":"Salon 1","trainerId":1,"trainer":"Ece"}` |
-| Üyeler | GET `/api/members` | MemberService.GetMembers | `[{"id":1,"name":"Örnek Üye 01"}]` |
+| Üyeler | GET `/api/members` | MemberService.GetMembers | `[{"id":1,"name":"Pınar Avcı"}]` |
 | Üye detayı / kaydet | GET / PUT `/api/members/{id}`, POST `/api/members` | MemberService.GetById / Update / Create | `{"id":13,"name":"Kurgusal Üye"}` |
 | Üyenin dersleri | GET / PUT `/api/members/{id}/lessons` | MemberService.GetLessons / UpdateLessons | `{"memberId":1,"lessons":[{"id":1,"name":"Reformer"}]}` |
 | Aylık aidat tanımı | GET / PUT `/api/members/{id}/monthly-fee` | MemberService.GetMonthlyFee / UpdateMonthlyFee | `{"memberId":1,"monthlyFee":1800,"currency":"TRY"}` |

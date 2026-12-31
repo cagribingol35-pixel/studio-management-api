@@ -5,8 +5,11 @@ INSERT INTO studio.rooms (id, name) VALUES (1, 'Salon 1'), (2, 'Salon 2'), (3, '
 INSERT INTO studio.trainers (id, name, hourly_fee) VALUES
     (1, 'Ece', 600), (2, 'Deniz', 550), (3, 'Ada', 650), (4, 'Can', 500) ON CONFLICT DO NOTHING;
 INSERT INTO studio.lesson_types (id, name) VALUES (1, 'Reformer'), (2, 'Mat Pilates'), (3, 'Yoga') ON CONFLICT DO NOTHING;
-INSERT INTO studio.members (id, name, monthly_fee)
-    SELECT id, 'Örnek Üye ' || lpad(id::text, 2, '0'), 1800 FROM generate_series(1, 12) AS id ON CONFLICT DO NOTHING;
+INSERT INTO studio.members (id, name, monthly_fee) VALUES
+    (1, 'Pınar Avcı', 1800), (2, 'Umut Güler', 1800), (3, 'Oğuz Kurt', 1800),
+    (4, 'Burak Demir', 1800), (5, 'Kerem Yılmaz', 1800), (6, 'Emre Kaya', 1800),
+    (7, 'Volkan Korkmaz', 1800), (8, 'Mert Aksoy', 1800), (9, 'Hakan Arslan', 1800),
+    (10, 'Tuna Özkan', 1800), (11, 'Ceren Yıldız', 1800), (12, 'Yasemin Kılıç', 1800) ON CONFLICT DO NOTHING;
 INSERT INTO studio.enrollments (member_id, lesson_type_id)
     SELECT id, (id - 1) % 3 + 1 FROM generate_series(1, 12) AS id ON CONFLICT DO NOTHING;
 INSERT INTO studio.sessions (id, session_date, start_time, lesson_type_id, room_id, trainer_id) VALUES
